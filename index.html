@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipGenius - AI Video Clipper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#0b0d14;color:#f5f5fa;
+min-height:100vh
+}
+header{
+padding:22px 7%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #252838
+}
+.logo{font-size:25px;font-weight:bold;color:#9b8cff}
+.logo span{color:white}
+nav a{color:#aaa;text-decoration:none;margin-left:22px}
+main{max-width:1100px;margin:auto;padding:65px 22px}
+.hero{text-align:center;margin-bottom:45px}
+.hero h1{font-size:clamp(32px,6vw,54px);margin-bottom:15px}
+.hero h1 span{color:#9b8cff}
+.hero p{color:#a5a6b5;line-height:1.7}
+.upload{
+max-width:720px;margin:35px auto;
+padding:48px 20px;text-align:center;
+border:2px dashed #55517b;border-radius:18px;
+background:#151725
+}
+.upload-icon{font-size:48px;margin-bottom:18px}
+.upload h2{margin-bottom:12px}
+.upload p{color:#999;margin-bottom:25px}
+input{display:none}
+.btn{
+display:inline-block;padding:13px 25px;
+background:#8874f5;color:white;
+border:0;border-radius:9px;
+font-size:15px;font-weight:bold;
+cursor:pointer
+}
+.btn:hover{background:#725ee2}
+#filename{margin-top:18px;color:#b9afff}
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:18px;margin-top:55px
+}
+.feature{
+background:#151725;border:1px solid #272a3b;
+padding:24px;border-radius:14px
+}
+.feature h3{margin:12px 0}
+.feature p{color:#999;line-height:1.6;font-size:14px}
+.feature .icon{font-size:27px}
+footer{text-align:center;padding:30px;color:#777}
+@media(max-width:650px){
+header{padding:18px}
+nav a{margin-left:10px;font-size:12px}
+.features{grid-template-columns:1fr}
+main{padding-top:45px}
+.upload{padding:35px 15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ Clip<span>Genius</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#features">Features</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<h1>Turn Long Videos Into <span>Viral Shorts</span></h1>
+<p>Let AI discover your best moments and transform
+them into engaging short videos automatically.</p>
+</section>
+
+<section class="upload">
+<div class="upload-icon">🎬</div>
+<h2>Upload Your Long Video</h2>
+<p>Select a video from your phone or computer</p>
+
+<label for="video" class="btn">Choose Video</label>
+<input type="file" id="video" accept="video/*">
+<div id="filename">No video selected</div>
+</section>
+
+<section class="features" id="features">
+<div class="feature">
+<div class="icon">🤖</div>
+<h3>AI Highlight Detection</h3>
+<p>Find interesting moments automatically.</p>
+</div>
+<div class="feature">
+<div class="icon">💬</div>
+<h3>Smart Captions</h3>
+<p>Generate synchronized subtitles for clips.</p>
+</div>
+<div class="feature">
+<div class="icon">📱</div>
+<h3>Vertical Shorts</h3>
+<p>Prepare videos in vertical 9:16 format.</p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 ClipGenius. AI-powered video creation.</footer>
+
+<script>
+const video = document.getElementById('video');
+const filename = document.getElementById('filename');
+
+video.addEventListener('change', function(){
+if(this.files.length){
+filename.textContent = 'Selected: ' + this.files[0].name;
+}
+});
+</script>
+</body>
+</html>
